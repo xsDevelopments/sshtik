@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sshTIK — SSH terminal with pop-up SFTP and MySQL helpers</title>
-<meta name="description" content="sshTIK is a Linux SSH terminal that stays out of your way until you press F5 for a dual-pane file manager or F6 for a two-pane database commander that copies tables and whole databases between servers — both riding on the session you already have open.">
+<title>sshTIK (SSH Transfer Information Kit) — SSH terminal with pop-up SFTP and MySQL helpers</title>
+<meta name="description" content="sshTIK (SSH Transfer Information Kit) is a Linux SSH terminal that stays out of your way until you press F5 for a dual-pane file manager or F6 for a two-pane database commander that copies tables and whole databases between servers — both riding on the session you already have open.">
 <link rel="icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVmYjNkOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzRlNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkMTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y0YTEyNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSByb3VuZGVkIGJhY2tncm91bmQgLS0+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIHRlcm1pbmFsIHByb21wdCBpbiB0aGUgY29ybmVyIC0tPgogIDx0ZXh0IHg9IjE2IiB5PSIxMTIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjU1Ij4mZ3Q7XzwvdGV4dD4KICA8IS0tIHRhaWwgLS0+CiAgPHBhdGggZD0iTTk2IDY0IEwxMTggNDYgTDExMiA2NCBMMTE4IDgyIFoiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBib2R5IC0tPgogIDxlbGxpcHNlIGN4PSI2MiIgY3k9IjY0IiByeD0iNDAiIHJ5PSIyNiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjOGE1YTEwIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDwhLS0gc3RyaXBlcyAocGlsb3RmaXNoISkgLS0+CiAgPHBhdGggZD0iTTU4IDQwIFE1NiA2NCA1OCA4OCIgc3Ryb2tlPSIjMWM0ZTZiIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNyIvPgogIDxwYXRoIGQ9Ik03NCA0MiBRNzIgNjQgNzQgODYiIHN0cm9rZT0iIzFjNGU2YiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjciLz4KICA8IS0tIGRvcnNhbCArIGJlbGx5IGZpbnMgLS0+CiAgPHBhdGggZD0iTTUyIDQwIFE2MCAyMiA3MiAzOCBaIiBmaWxsPSIjZjRhMTI1IiBzdHJva2U9IiM4YTVhMTAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik01NiA4OCBRNjIgMTAyIDcyIDg4IFoiIGZpbGw9IiNmNGExMjUiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBnb2dnbGVzOiBzdHJhcCAtLT4KICA8cGF0aCBkPSJNNDYgNTIgUTYwIDQ0IDc4IDUwIiBzdHJva2U9IiMyYjJiMmIiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBnb2dnbGVzOiBsZW5zZXMgLS0+CiAgPGNpcmNsZSBjeD0iMzgiIGN5PSI1OCIgcj0iMTEiIGZpbGw9IiNlOGY3ZmYiIHN0cm9rZT0iIzJiMmIyYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iMzgiIGN5PSI1OCIgcj0iNCIgZmlsbD0iIzFjMWMxYyIvPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTUiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0yNCA2OCBRMjggNzIgMzIgNjkiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
 <style>
   :root {
@@ -22,6 +22,10 @@
   header img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
   h1 { font-size: 2.6rem; margin: 0; letter-spacing: -.02em; }
   h1 small { display: block; font-size: 1.05rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  h1 small.acro { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 2px; }
+  .companion { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 16px 0; }
+  .companion img { width: 260px; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .companion div { flex: 1 1 280px; }
   h2 { font-size: 1.35rem; margin: 40px 0 12px; }
   p { margin: 0 0 14px; }
   .lead { font-size: 1.2rem; margin-top: 24px; }
@@ -51,7 +55,7 @@
 <main>
   <header>
     <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVmYjNkOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzRlNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZkMTY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y0YTEyNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPCEtLSByb3VuZGVkIGJhY2tncm91bmQgLS0+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIHRlcm1pbmFsIHByb21wdCBpbiB0aGUgY29ybmVyIC0tPgogIDx0ZXh0IHg9IjE2IiB5PSIxMTIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjU1Ij4mZ3Q7XzwvdGV4dD4KICA8IS0tIHRhaWwgLS0+CiAgPHBhdGggZD0iTTk2IDY0IEwxMTggNDYgTDExMiA2NCBMMTE4IDgyIFoiIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBib2R5IC0tPgogIDxlbGxpcHNlIGN4PSI2MiIgY3k9IjY0IiByeD0iNDAiIHJ5PSIyNiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjOGE1YTEwIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDwhLS0gc3RyaXBlcyAocGlsb3RmaXNoISkgLS0+CiAgPHBhdGggZD0iTTU4IDQwIFE1NiA2NCA1OCA4OCIgc3Ryb2tlPSIjMWM0ZTZiIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNyIvPgogIDxwYXRoIGQ9Ik03NCA0MiBRNzIgNjQgNzQgODYiIHN0cm9rZT0iIzFjNGU2YiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjciLz4KICA8IS0tIGRvcnNhbCArIGJlbGx5IGZpbnMgLS0+CiAgPHBhdGggZD0iTTUyIDQwIFE2MCAyMiA3MiAzOCBaIiBmaWxsPSIjZjRhMTI1IiBzdHJva2U9IiM4YTVhMTAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik01NiA4OCBRNjIgMTAyIDcyIDg4IFoiIGZpbGw9IiNmNGExMjUiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBnb2dnbGVzOiBzdHJhcCAtLT4KICA8cGF0aCBkPSJNNDYgNTIgUTYwIDQ0IDc4IDUwIiBzdHJva2U9IiMyYjJiMmIiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBnb2dnbGVzOiBsZW5zZXMgLS0+CiAgPGNpcmNsZSBjeD0iMzgiIGN5PSI1OCIgcj0iMTEiIGZpbGw9IiNlOGY3ZmYiIHN0cm9rZT0iIzJiMmIyYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iMzgiIGN5PSI1OCIgcj0iNCIgZmlsbD0iIzFjMWMxYyIvPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNTUiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0yNCA2OCBRMjggNzIgMzIgNjkiIHN0cm9rZT0iIzhhNWExMCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="sshTIK icon: a striped pilotfish wearing goggles">
-    <h1>sshTIK <small>An SSH terminal that pops open a file manager and a database browser — on the session you already have.</small></h1>
+    <h1>sshTIK <small class="acro">SSH Transfer Information Kit</small><small>An SSH terminal that pops open a file manager and a database browser — on the session you already have.</small></h1>
   </header>
 
   <p class="lead">
@@ -139,9 +143,21 @@ sshtik user@host -p 22</pre>
     servers never leaves the app.
   </p>
 
+  <h2>Companion: sshtac, an AI assistant for SSH work</h2>
+  <div class="companion">
+    <a href="sshtac/"><img src="sshtac/sshtac2.png" width="1698" height="1044" alt="sshtac: AI chat and execute pane beside an SSH shell" loading="lazy"></a>
+    <div>
+      <p><a href="sshtac/"><b>sshtac — SSH Terminal Agent Companion</b></a> puts Claude beside your shell or SSH session in tmux.
+      You send it output with <kbd>F7</kbd>; it proposes one command at a time, and nothing runs until you approve it with <kbd>F8</kbd>.
+      Destructive commands need a typed <code>yes</code>. It runs happily inside sshTIK.</p>
+      <p style="margin:0"><a href="sshtac/">Read more about sshtac →</a></p>
+    </div>
+  </div>
+
   <footer>
-    sshTIK is free software under the GPL-3.0. Named for the pilotfish, the small striped helper that swims alongside
+    sshTIK — SSH Transfer Information Kit — is free software under the GPL-3.0. Named for the pilotfish, the small striped helper that swims alongside
     bigger fish. The goggles are for going faster.
+    · See also <a href="sshtac/">sshtac, the SSH Terminal Agent Companion</a>.
   </footer>
 </main>
 </body>

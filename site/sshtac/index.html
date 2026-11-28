@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sshtac — SSH Terminal Agent Companion: an AI assistant beside your shell, with approval for every command</title>
+<meta name="description" content="sshtac (SSH Terminal Agent Companion) puts Claude next to your shell or SSH session in tmux. You choose what output it sees; it proposes one command at a time, and nothing runs until you press F8. A local policy check rates every command, destructive ones need a typed yes, and every step is audit-logged.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sshtac — SSH Terminal Agent Companion">
+<meta property="og:description" content="An AI assistant beside your SSH session that proposes one command at a time. Nothing runs until you approve it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%231c4e6b'/%3E%3Ctext x='18' y='78' font-family='monospace' font-size='44' font-weight='bold' fill='%23ffd166'%3E%3E_%3C/text%3E%3Crect x='70' y='40' width='42' height='30' rx='8' fill='%235fb3d9'/%3E%3Cpath d='M80 70 L76 82 L90 70 Z' fill='%235fb3d9'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "sshtac",
+  "alternateName": "SSH Terminal Agent Companion",
+  "description": "An AI assistant (Claude) beside your shell or SSH session in tmux. It proposes one command at a time; nothing runs until you approve it with a key press.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/xsDevelopments/sshtac",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f7f9fb; --fg: #1d2731; --muted: #5c6b78; --card: #ffffff; --line: #dfe5ea;
+    --accent: #1c4e6b; --accent2: #5fb3d9; --code: #eef2f5; --danger: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f171e; --fg: #e6edf3; --muted: #9aabb8; --card: #16222c; --line: #263441;
+            --accent: #5fb3d9; --accent2: #1c4e6b; --code: #0b1218; --danger: #ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+  nav.crumbs { font-size: .95rem; margin-bottom: 28px; color: var(--muted); }
+  header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 8px; }
+  header .mark { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  h1 { font-size: 2.6rem; margin: 0; letter-spacing: -.02em; }
+  h1 small { display: block; font-size: 1.05rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  h2 { font-size: 1.35rem; margin: 40px 0 12px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 1.2rem; margin-top: 24px; }
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+  .key { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .key kbd { display: inline-block; font: 600 .95rem/1 ui-monospace, Menlo, Consolas, monospace; background: var(--accent); color: #fff; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; }
+  .key h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .key p { margin: 0; color: var(--muted); font-size: .98rem; }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: .92rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--code); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  ul { padding-left: 22px; } li { margin: 4px 0; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: .96rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .destructive { color: var(--danger); }
+  .feature { margin: 12px 0 28px; }
+  .feature figure { margin: 0 0 34px; }
+  .feature img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.22); }
+  .feature figcaption { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
+  .feature figcaption b { color: var(--fg); }
+  .feature figcaption span { color: var(--muted); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  .note { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs"><a href="../">sshTIK</a> › sshtac</nav>
+
+  <header>
+    <svg class="mark" viewBox="0 0 128 128" role="img" aria-label="sshtac icon: a terminal prompt with a speech bubble">
+      <rect x="4" y="4" width="120" height="120" rx="26" fill="#1c4e6b"/>
+      <text x="18" y="84" font-family="monospace" font-size="44" font-weight="bold" fill="#ffd166">&gt;_</text>
+      <rect x="66" y="30" width="46" height="32" rx="8" fill="#5fb3d9"/>
+      <path d="M76 62 L72 76 L88 62 Z" fill="#5fb3d9"/>
+      <circle cx="78" cy="46" r="3.5" fill="#1c4e6b"/><circle cx="89" cy="46" r="3.5" fill="#1c4e6b"/><circle cx="100" cy="46" r="3.5" fill="#1c4e6b"/>
+    </svg>
+    <h1>sshtac <small>SSH Terminal Agent Companion — an AI assistant beside your shell that proposes one command at a time, and runs nothing until you say so.</small></h1>
+  </header>
+
+  <p class="lead">
+    sshtac splits your terminal in tmux: your shell or SSH session on the left, an AI chat (Claude) and an
+    execute pane on the right. You send it output when you choose. It explains what it sees and proposes
+    the next command. <strong>Nothing runs until you press a key</strong>, and sshtac checks every command
+    itself, whatever the AI claims about it.
+  </p>
+
+  <p>
+    It's built for incident response and day-to-day server work, so it treats everything on the terminal as
+    potentially hostile: output is redacted before it leaves your machine, the AI never sees passwords, and
+    every step lands in an audit log you can turn into a report.
+  </p>
+
+  <div class="keys">
+    <div class="key">
+      <kbd>F7</kbd>
+      <h3>Send output</h3>
+      <p>Everything the shell printed since your last approved command goes to the AI — stripped of escape codes, secrets redacted. Type a question first and it goes along with the output.</p>
+    </div>
+    <div class="key">
+      <kbd>F8</kbd>
+      <h3>Approve</h3>
+      <p>Runs the command in the execute pane, pasted into your shell exactly as shown. Destructive commands ask you to type <code>yes</code> first.</p>
+    </div>
+    <div class="key">
+      <kbd>F3</kbd>
+      <h3>Edit</h3>
+      <p>Opens the proposed command in your <code>$EDITOR</code>. Change it, save, and approve your version instead — the audit log keeps the before and after.</p>
+    </div>
+  </div>
+
+  <h2>See it in action</h2>
+  <div class="feature">
+    <figure>
+      <a href="sshtac1.png"><img src="sshtac1.png" width="1698" height="1044" alt="sshtac start-up screen: shell pane on the left, AI chat pane with the key help on the right, empty execute pane below" loading="lazy"></a>
+      <figcaption><b>Start-up: three panes, keys on the bottom line.</b> <span>Your shell on the left, the AI chat top right and the execute pane below it. The chat opens with the keys, the model in use and where this session's audit log is being written.</span></figcaption>
+    </figure>
+    <figure>
+      <a href="sshtac2.png"><img src="sshtac2.png" width="1698" height="1044" alt="F8 approving a mutating apt-get upgrade proposed by the AI, with its risk rating, purpose and expected effect" loading="lazy"></a>
+      <figcaption><b>F8 — approve a proposed command.</b> <span>The AI has read the simulated upgrade and proposes upgrading just the PHP 8.4 packages. The execute pane shows the risk (rated <em>mutating</em> by both the AI and sshtac's local check), whether it can be undone, its purpose and expected effect. One key press pastes it into the shell.</span></figcaption>
+    </figure>
+    <figure>
+      <a href="sshtac3.png"><img src="sshtac3.png" width="1698" height="1044" alt="F7 sending the shell output of apt-get update and apt-cache policy back to the AI" loading="lazy"></a>
+      <figcaption><b>F7 — send the output back.</b> <span>The download hit 404s, so the AI asked for an <code>apt-get update</code> and then a read-only <code>apt-cache policy</code>. Each F7 sends only the new output, and the chat says how much went and how much was redacted.</span></figcaption>
+    </figure>
+    <figure>
+      <a href="sshtac4.png"><img src="sshtac4.png" width="1698" height="1044" alt="F8 on a destructive systemctl reboot: sshtac asks the user to type yes before running it" loading="lazy"></a>
+      <figcaption><b>F8 + <code>yes</code> — destructive commands need a typed confirmation.</b> <span>After checking configs, services and logged-in users, the AI suggests a snapshot first and then proposes <code>systemctl reboot</code>. It's rated <span class="destructive">destructive</span>, so F8 alone isn't enough: you type <code>yes</code> to run it.</span></figcaption>
+    </figure>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/xsDevelopments/sshtac">Source on GitHub</a>
+    <a class="btn" href="https://github.com/xsDevelopments/sshtac/releases">Releases</a>
+  </div>
+
+  <h2>Install</h2>
+  <p class="note">Linux or macOS, Python 3.11+, tmux 3.2+ and an Anthropic API key.</p>
+<pre>pipx install git+https://github.com/xsDevelopments/sshtac.git
+sshtac config --set-key     # once: save your Anthropic API key (hidden input)
+sshtac user@your-server     # or just `sshtac` for a local shell</pre>
+  <p>
+    Leave with <code>/quit</code> in the chat, or <code>/detach</code> (or <kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>d</kbd>)
+    to keep it running and come back later by running <code>sshtac</code> again.
+  </p>
+
+  <h2>How a command gets approved</h2>
+  <p>
+    Every proposal gets two risk ratings: the AI's own, and sshtac's local policy check, which reads the command
+    itself and ignores what the AI says about it. The stricter one wins.
+  </p>
+  <table>
+    <tr><th>Risk</th><th>Examples</th><th>To run it</th></tr>
+    <tr><td>read-only</td><td><code>ls</code>, <code>grep</code>, <code>journalctl -u x</code>, <code>SELECT …</code></td><td>F8</td></tr>
+    <tr><td>mutating</td><td>anything not known to be read-only: <code>cp</code>, <code>systemctl restart</code>, <code>apt install</code></td><td>F8</td></tr>
+    <tr><td class="destructive">destructive</td><td><code>rm</code>, <code>kill</code>, stopping services, firewall and account changes, SQL <code>DROP</code>/<code>DELETE</code></td><td>F8, then type <code>yes</code></td></tr>
+    <tr><td>blocked</td><td><code>curl … | sh</code>, <code>rm -rf /</code>, <code>mkfs</code>, <code>history -c</code>, stopping auditd or journald</td><td>can only be edited or rejected</td></tr>
+  </table>
+  <p>
+    The check sees through quoting and escaping tricks, <code>sudo</code>/<code>env</code>/<code>xargs</code>/<code>sh -c</code>
+    wrappers and commands hidden in <code>$(…)</code>. Multi-line commands and commands containing invisible or control
+    characters are never approvable, and if the AI thinks the terminal output tried to instruct it, the execute pane
+    shows an <strong>INJECTION SUSPECTED</strong> banner.
+  </p>
+
+  <h2>Safety model</h2>
+  <ul>
+    <li><strong>No auto-execution.</strong> Every command needs your key press; destructive ones need a typed <code>yes</code>.</li>
+    <li><strong>The AI holds no credentials.</strong> It never connects anywhere. Where a password is needed it writes a <code>{{PLACEHOLDER}}</code>, and you type the value into a masked prompt when you approve.</li>
+    <li><strong>You choose what it sees.</strong> It reads the terminal only when you press F7 or send a selection. Escape codes are stripped, keys, tokens and passwords are redacted, and <code>/sent</code> shows exactly what went out.</li>
+    <li><strong>Local only.</strong> sshtac, your API key and the logs stay on your machine; nothing is installed on the server.</li>
+    <li><strong>Audit log.</strong> Every send, reply, proposal, edit, approval and rejection is written to a private log. <code>sshtac report</code> turns it into a Markdown incident timeline.</li>
+    <li><strong>Its own tmux server.</strong> sshtac's keys and settings never touch your normal tmux.</li>
+  </ul>
+
+  <h2>Works well with sshTIK</h2>
+  <p>
+    sshtac runs in any terminal, including <a href="../">sshTIK</a> — its default keys stay clear of sshTIK's
+    F1, F2, F4, F5 and F6, so the file and database commanders keep working alongside it.
+  </p>
+
+  <footer>
+    sshtac is free software under the MIT licence. It uses Anthropic's Claude models with your own API key.
+    · <a href="../">sshTIK — SSH Transfer Information Kit</a>
+  </footer>
+</main>
+</body>
+</html>
