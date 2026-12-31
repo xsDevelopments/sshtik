@@ -65,6 +65,14 @@
     <color type="primary" scheme_preference="dark">#1c4e6b</color>
   </branding>
   <releases>
+    <release version="0.2.14" date="2026-12-31">
+      <description>
+        <ul>
+          <li>The key named by IdentityFile in ~/.ssh/config is now offered first, so servers that allow only a few login attempts no longer end in a passphrase prompt when several keys are loaded in the ssh-agent</li>
+          <li>IdentitiesOnly is honoured: your other keys are no longer offered to those servers</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.13" date="2026-10-27">
       <description>
         <ul>
