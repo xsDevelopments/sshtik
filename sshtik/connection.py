@@ -5,6 +5,7 @@ The whole app hangs off a single authenticated paramiko Transport:
   - sftp()        -> SFTP subsystem for the file-transfer helper
   - run()         -> short exec channels for side-queries (cwd, ps, mysql -e)
 """
+import base64
 import os
 import shlex
 import socket
@@ -100,6 +101,58 @@ def agent_auth_hint():
             "check that SSH_AUTH_SOCK points at your agent.")
 
 
+def _public_blob(path):
+    """The public half of the key file at `path` (as the agent identifies it),
+    or None. Never needs the passphrase: it comes from `path`.pub, or from the
+    unencrypted header of an OpenSSH-format private key."""
+    path = os.path.expanduser(path)
+    try:
+        with open(path + ".pub") as f:
+            return base64.b64decode(f.read().split()[1])
+    except (OSError, ValueError, IndexError):
+        pass
+    try:
+        with open(path) as f:
+            lines = f.read().split("-----BEGIN OPENSSH PRIVATE KEY-----")[1]
+        data = base64.b64decode("".join(lines.split("-----END")[0].split()))
+        magic = b"openssh-key-v1\0"
+        if not data.startswith(magic):
+            return None
+        m = paramiko.Message(data[len(magic):])
+        m.get_string(), m.get_string(), m.get_string()  # cipher, kdf, kdf options
+        return m.get_string() if m.get_int() == 1 else None
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def choose_keys(key_filename, identities_only=False):
+    """How to offer keys, as keyword arguments for paramiko's connect().
+
+    paramiko offers every agent key in the order they were loaded. With a few
+    keys loaded, a server with a low MaxAuthTries hangs up before the right one
+    is reached, and the user is asked for a passphrase the agent already has.
+    So, like ssh, offer the agent key that matches the configured IdentityFile
+    first, and with IdentitiesOnly offer nothing that isn't configured."""
+    everything = {"allow_agent": True, "look_for_keys": True}
+    names = [key_filename] if isinstance(key_filename, str) else list(key_filename or [])
+    blobs = [_public_blob(n) for n in names]
+    wanted = [b for b in blobs if b]
+    if not wanted:
+        return everything
+    try:
+        held = {k.asbytes(): k for k in paramiko.Agent().get_keys()}
+    except Exception:
+        return everything
+    found = [held[b] for b in wanted if b in held]
+    # Only one key can go first. If several are configured and loaded, or one of
+    # the files can't be identified, the agent has to offer the rest.
+    strict = identities_only and len(found) <= 1 and None not in blobs
+    how = {"allow_agent": not strict, "look_for_keys": not identities_only}
+    if found:
+        how["pkey"] = found[0]
+    return how
+
+
 class _LockingSFTP:
     """Serialises access to a paramiko SFTPClient across threads.
 
@@ -174,6 +227,7 @@ def resolve_ssh_config(host, user=None, port=None):
         "user": user or h.get("user"),
         "port": int(port or h.get("port", 22)),
         "key_filename": h.get("identityfile"),
+        "identities_only": h.get("identitiesonly", "no").lower() == "yes",
         "proxyjump": jumps,
         "proxycommand": None if jumps else h.get("proxycommand"),
     }
@@ -237,13 +291,14 @@ class SSHConnection:
             if via is not None:
                 sock = via.transport.open_channel(
                     "direct-tcpip", (self.hostname, self.port), ("127.0.0.1", 0), timeout=timeout)
+            keys = key_filename or r.get("key_filename")
             self._client = paramiko.SSHClient()
             self._client.load_system_host_keys()
             self._client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
             self._client.connect(
                 self.hostname, port=self.port, username=self.user, password=password,
-                key_filename=key_filename or r.get("key_filename"),
-                allow_agent=True, look_for_keys=True, timeout=timeout, sock=sock,
+                key_filename=keys, timeout=timeout, sock=sock,
+                **choose_keys(keys, r.get("identities_only", False)),
             )
         except Exception:
             if sock is not None:
