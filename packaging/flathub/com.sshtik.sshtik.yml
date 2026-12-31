@@ -79,5 +79,5 @@ modules:
     sources:
       - type: git
         url: https://github.com/xsDevelopments/sshtik.git
-        tag: v0.2.13
-        commit: 90b6e483036fe712d27c80a1ea2e00f71019074c
+        tag: v0.2.14
+        commit: a18bb4778bcb5e8706916136561362e88681d069
